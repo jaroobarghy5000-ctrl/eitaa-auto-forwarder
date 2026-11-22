@@ -1,23 +1,23 @@
-plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-}
 
-android {
-    namespace = "com.karatamir.eitaaautoforwarder"
-    compileSdk = 35
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    defaultConfig {
-        applicationId = "com.karatamir.eitaaautoforwarder"
-        minSdk = 23
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
-    }
-}
+    <application
+        android:allowBackup="false"
+        android:label="انتقال خودکار ایتا"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:usesCleartextTraffic="false">
 
-dependencies {
-    implementation("androidx.core:core-ktx:1.15.0")
-    implementation("androidx.appcompat:appcompat:1.7.0")
-    implementation("androidx.activity:activity-ktx:1.10.0")
-}
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+    </application>
+
+</manifest>
