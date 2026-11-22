@@ -10,15 +10,15 @@ class NotificationService : NotificationListenerService() {
 
     companion object {
         private const val TAG = "EitaaForwarder"
-
-        // شناسه بسته ایتا
-        private const val EITAA_PACKAGE = "ir.eitaa.messenger"
     }
 
-    override fun onNotificationPosted(
-        sbn: StatusBarNotification
-    ) {
-        if (sbn.packageName != EITAA_PACKAGE) return
+    override fun onNotificationPosted(sbn: StatusBarNotification) {
+
+        // فقط اعلان‌های ایتا
+        val packageName = sbn.packageName
+        if (!packageName.contains("eitaa", ignoreCase = true)) {
+            return
+        }
 
         val extras = sbn.notification.extras
 
@@ -27,8 +27,12 @@ class NotificationService : NotificationListenerService() {
         )?.toString() ?: ""
 
         val message = extras.getCharSequence(
-            Notification.EXTRA_TEXT
-        )?.toString() ?: ""
+            Notification.EXTRA_BIG_TEXT
+        )?.toString()
+            ?: extras.getCharSequence(
+                Notification.EXTRA_TEXT
+            )?.toString()
+            ?: ""
 
         if (message.isBlank()) return
 
@@ -38,8 +42,9 @@ class NotificationService : NotificationListenerService() {
         ).edit()
             .putString("last_title", title)
             .putString("last_message", message)
+            .putString("last_package", packageName)
             .apply()
 
-        Log.d(TAG, "New Eitaa notification received")
+        Log.d(TAG, "Eitaa notification saved")
     }
 }
